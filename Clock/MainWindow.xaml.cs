@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Net.Http;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -11,6 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+
 
 namespace Clock
 {
@@ -65,8 +67,23 @@ namespace Clock
         {
             Stopwatch stopwatch = Stopwatch.StartNew();
             string json = await httpClient.GetStringAsync(URLs[locationIndex]);
-            
-            ResultLabel.Text = json + '\n' + '\n' + "Pobrano o: " + DateTime.Now.ToString("HH:mm:ss");
+
+            using JsonDocument doc = JsonDocument.Parse(json);
+
+            JsonElement current = doc.RootElement.GetProperty("current");
+
+            double temperature = current.GetProperty("temperature_2m").GetDouble();
+            double windSpeed = current.GetProperty("relative_humidity_2m").GetDouble();
+
+            CityBlock.Text = locationIndex == 1 ? "Gdańsk" : "Warszawa";
+
+            TemperatureBlock.Text = "Temperatura: " + temperature + " °C";
+
+            WindSpeedBlock.Text = "Prędkość wiatru: " + windSpeed + " %";
+
+
+
+            ResultLabel.Text = "Pobrano o: " + DateTime.Now.ToString("HH:mm:ss");
             stopwatch.Stop();
             licznikPobran += 1;
             ResultLabel.Text = ResultLabel.Text + '\n' + "Czas pobierania: " + stopwatch.ElapsedMilliseconds + " ms" +'\n'+"Pobrano "+licznikPobran+" razy.";

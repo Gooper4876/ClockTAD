@@ -25,6 +25,12 @@
         </Grid>
 
         <StackPanel Grid.Row="2">
+            <TextBlock x:Name="CityBlock" HorizontalAlignment="Center" FontFamily="Comic Sans MS" Height="Auto" TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="TemperatureBlock" HorizontalAlignment="Center" FontFamily="Comic Sans MS" Height="Auto" TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="WindSpeedBlock" HorizontalAlignment="Center" FontFamily="Comic Sans MS" Height="Auto" TextWrapping="Wrap"/>
+            
             <TextBlock x:Name="ResultLabel" Text="Result" HorizontalAlignment="Center" FontFamily="Comic Sans MS" Height="Auto" TextWrapping="Wrap"/>
         </StackPanel>
     </Grid>
